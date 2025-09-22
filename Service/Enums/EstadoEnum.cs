@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Service.Enums
 {
-    public enum EstadoEjemplarEnum
+    public enum EstadoEnum
     {
         Excelente,
         MuyBueno,

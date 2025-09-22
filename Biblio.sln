@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Backend", "Backend\Backend.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Service", "Service\Service.csproj", "{4883BCE5-BECD-4A24-A3F0-B09F9A0C78ED}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BiblioTestProject", "BiblioTestProyect\BiblioTestProject.csproj", "{CA5B5AAE-5764-4BD0-913A-281A8E962E2D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{4883BCE5-BECD-4A24-A3F0-B09F9A0C78ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4883BCE5-BECD-4A24-A3F0-B09F9A0C78ED}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4883BCE5-BECD-4A24-A3F0-B09F9A0C78ED}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CA5B5AAE-5764-4BD0-913A-281A8E962E2D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CA5B5AAE-5764-4BD0-913A-281A8E962E2D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CA5B5AAE-5764-4BD0-913A-281A8E962E2D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CA5B5AAE-5764-4BD0-913A-281A8E962E2D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

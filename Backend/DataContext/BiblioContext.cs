@@ -30,7 +30,200 @@ namespace Backend.DataContext
                     .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
                     .AddEnvironmentVariables()
                     .Build();
+                var connectionString = configuration.GetConnectionString("mysqlRemote");
+                optionsBuilder.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
             }
         }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+
+            #region datos semilla de 10 autores
+            modelBuilder.Entity<Autor>().HasData(
+                new Autor { Id = 1, Nombre = "Gabriel García Márquez" },
+                new Autor { Id = 2, Nombre = "Isabel Allende" },
+                new Autor { Id = 3, Nombre = "Mario Vargas Llosa" },
+                new Autor { Id = 4, Nombre = "Jorge Luis Borges" },
+                new Autor { Id = 5, Nombre = "Pablo Neruda" },
+                new Autor { Id = 6, Nombre = "Julio Cortázar" },
+                new Autor { Id = 7, Nombre = "Carlos Fuentes" },
+                new Autor { Id = 8, Nombre = "Laura Esquivel" },
+                new Autor { Id = 9, Nombre = "Roberto Bolaño" },
+                new Autor { Id = 10, Nombre = "Cecilia Meireles" }
+            );
+            #endregion
+
+            #region datos semilla de 10 generos
+            modelBuilder.Entity<Genero>().HasData(
+                new Genero { Id = 1, Nombre = "Ficción" },
+                new Genero { Id = 2, Nombre = "No Ficción" },
+                new Genero { Id = 3, Nombre = "Misterio" },
+                new Genero { Id = 4, Nombre = "Romance" },
+                new Genero { Id = 5, Nombre = "Ciencia Ficción" },
+                new Genero { Id = 6, Nombre = "Fantasia" },
+                new Genero { Id = 7, Nombre = "Histórico" },
+                new Genero { Id = 8, Nombre = "Biografía" },
+                new Genero { Id = 9, Nombre = "Poesía" },
+                new Genero { Id = 10, Nombre = "Drama" }
+            );
+            #endregion
+
+            #region datos semilla de 10 editoriales
+            modelBuilder.Entity<Editorial>().HasData(
+                new Editorial { Id = 1, Nombre = "Penguin Random House" },
+                new Editorial { Id = 2, Nombre = "HarperCollins" },
+                new Editorial { Id = 3, Nombre = "Simon & Schuster" },
+                new Editorial { Id = 4, Nombre = "Hachette Book Group" },
+                new Editorial { Id = 5, Nombre = "Macmillan Publishers" },
+                new Editorial { Id = 6, Nombre = "Scholastic" },
+                new Editorial { Id = 7, Nombre = "Bloomsbury Publishing" },
+                new Editorial { Id = 8, Nombre = "Oxford University Press" },
+                new Editorial { Id = 9, Nombre = "Cambridge University Press" },
+                new Editorial { Id = 10, Nombre = "Wiley" }
+            );
+            #endregion
+
+            #region datos semilla de 10 libros
+            modelBuilder.Entity<Libro>().HasData(
+                new Libro { Id = 1, Titulo = "Cien años de soledad", Descripcion = "Novela emblemática", EditorialId = 1, Paginas = 471, AnioPublicacion = 1967, Portada = "portada1.jpg", Sinopsis = "La historia de la familia Buendía.", isDeleted = false },
+                new Libro { Id = 2, Titulo = "La casa de los espíritus", Descripcion = "Realismo mágico chileno", EditorialId = 2, Paginas = 368, AnioPublicacion = 1982, Portada = "portada2.jpg", Sinopsis = "Saga familiar de los Trueba.", isDeleted = false },
+                new Libro { Id = 3, Titulo = "Conversación en La Catedral", Descripcion = "Corrupción y dictadura", EditorialId = 3, Paginas = 601, AnioPublicacion = 1969, Portada = "portada3.jpg", Sinopsis = "La vida bajo la dictadura de Odría.", isDeleted = false },
+                new Libro { Id = 4, Titulo = "Fervor de Buenos Aires", Descripcion = "Poesía argentina", EditorialId = 4, Paginas = 120, AnioPublicacion = 1923, Portada = "portada4.jpg", Sinopsis = "Primer libro de Borges.", isDeleted = false },
+                new Libro { Id = 5, Titulo = "Como agua para chocolate", Descripcion = "Novela de realismo mágico", EditorialId = 5, Paginas = 256, AnioPublicacion = 1989, Portada = "portada5.jpg", Sinopsis = "La historia de Tita y su cocina.", isDeleted = false },
+                new Libro { Id = 6, Titulo = "La muerte de Artemio Cruz", Descripcion = "Novela mexicana", EditorialId = 6, Paginas = 336, AnioPublicacion = 1962, Portada = "portada6.jpg", Sinopsis = "La vida de Artemio Cruz.", isDeleted = false },
+                new Libro { Id = 7, Titulo = "Rayuela", Descripcion = "Novela experimental", EditorialId = 7, Paginas = 736, AnioPublicacion = 1963, Portada = "portada7.jpg", Sinopsis = "La vida de Horacio Oliveira.", isDeleted = false },
+                new Libro { Id = 8, Titulo = "Don Quijote de la Mancha", Descripcion = "Clásico español", EditorialId = 8, Paginas = 863, AnioPublicacion = 1605, Portada = "portada8.jpg", Sinopsis = "Las aventuras de Don Quijote.", isDeleted = false },
+                new Libro { Id = 9, Titulo = "Veinte poemas de amor", Descripcion = "Poesía chilena", EditorialId = 9, Paginas = 64, AnioPublicacion = 1924, Portada = "portada9.jpg", Sinopsis = "Poemas de amor de Neruda.", isDeleted = false },
+                new Libro { Id = 10, Titulo = "El laberinto de la soledad", Descripcion = "Ensayo mexicano", EditorialId = 10, Paginas = 228, AnioPublicacion = 1950, Portada = "portada10.jpg", Sinopsis = "Reflexión sobre la identidad mexicana.", isDeleted = false }
+);
+            #endregion
+            #region datos semilla de 10 usuarios
+            modelBuilder.Entity<Usuario>().HasData(
+                new Usuario { Id = 1, Nombre = "Juan Pérez", Email = "juan1@mail.com", Password = "pass1", TipoRol = Service.Enums.TipoRolEnum.Alumno, FechaRegistracion = new DateTime(2023, 1, 1), Dni = "10000001", Domicilio = "Calle 1", Telefono = "1111111", Observacion = "", isDeleted = false },
+                new Usuario { Id = 2, Nombre = "Ana Gómez", Email = "ana2@mail.com", Password = "pass2", TipoRol = Service.Enums.TipoRolEnum.Docente, FechaRegistracion = new DateTime(2023, 1, 2), Dni = "10000002", Domicilio = "Calle 2", Telefono = "2222222", Observacion = "", isDeleted = false },
+                new Usuario { Id = 3, Nombre = "Luis Torres", Email = "luis3@mail.com", Password = "pass3", TipoRol = Service.Enums.TipoRolEnum.Bibliotecario, FechaRegistracion = new DateTime(2023, 1, 3), Dni = "10000003", Domicilio = "Calle 3", Telefono = "3333333", Observacion = "", isDeleted = false },
+                new Usuario { Id = 4, Nombre = "María López", Email = "maria4@mail.com", Password = "pass4", TipoRol = Service.Enums.TipoRolEnum.Alumno, FechaRegistracion = new DateTime(2023, 1, 4), Dni = "10000004", Domicilio = "Calle 4", Telefono = "4444444", Observacion = "", isDeleted = false },
+                new Usuario { Id = 5, Nombre = "Pedro Ruiz", Email = "pedro5@mail.com", Password = "pass5", TipoRol = Service.Enums.TipoRolEnum.Docente, FechaRegistracion = new DateTime(2023, 1, 5), Dni = "10000005", Domicilio = "Calle 5", Telefono = "5555555", Observacion = "", isDeleted = false },
+                new Usuario { Id = 6, Nombre = "Lucía Fernández", Email = "lucia6@mail.com", Password = "pass6", TipoRol = Service.Enums.TipoRolEnum.Alumno, FechaRegistracion = new DateTime(2023, 1, 6), Dni = "10000006", Domicilio = "Calle 6", Telefono = "6666666", Observacion = "", isDeleted = false },
+                new Usuario { Id = 7, Nombre = "Carlos Díaz", Email = "carlos7@mail.com", Password = "pass7", TipoRol = Service.Enums.TipoRolEnum.Bibliotecario, FechaRegistracion = new DateTime(2023, 1, 7), Dni = "10000007", Domicilio = "Calle 7", Telefono = "7777777", Observacion = "", isDeleted = false },
+                new Usuario { Id = 8, Nombre = "Sofía Ramírez", Email = "sofia8@mail.com", Password = "pass8", TipoRol = Service.Enums.TipoRolEnum.Alumno, FechaRegistracion = new DateTime(2023, 1, 8), Dni = "10000008", Domicilio = "Calle 8", Telefono = "8888888", Observacion = "", isDeleted = false },
+                new Usuario { Id = 9, Nombre = "Miguel Castro", Email = "miguel9@mail.com", Password = "pass9", TipoRol = Service.Enums.TipoRolEnum.Docente, FechaRegistracion = new DateTime(2023, 1, 9), Dni = "10000009", Domicilio = "Calle 9", Telefono = "9999999", Observacion = "", isDeleted = false },
+                new Usuario { Id = 10, Nombre = "Elena Vargas", Email = "elena10@mail.com", Password = "pass10", TipoRol = Service.Enums.TipoRolEnum.Alumno, FechaRegistracion = new DateTime(2023, 1, 10), Dni = "10000010", Domicilio = "Calle 10", Telefono = "10101010", Observacion = "", isDeleted = false }
+            );
+            #endregion
+            #region datos semilla de 10 carreras
+            modelBuilder.Entity<Carrera>().HasData(
+                new Carrera { Id = 1, Nombre = "Ingeniería Informática", isDeleted = false },
+                new Carrera { Id = 2, Nombre = "Derecho", isDeleted = false },
+                new Carrera { Id = 3, Nombre = "Medicina", isDeleted = false },
+                new Carrera { Id = 4, Nombre = "Psicología", isDeleted = false },
+                new Carrera { Id = 5, Nombre = "Arquitectura", isDeleted = false },
+                new Carrera { Id = 6, Nombre = "Administración", isDeleted = false },
+                new Carrera { Id = 7, Nombre = "Contabilidad", isDeleted = false },
+                new Carrera { Id = 8, Nombre = "Educación", isDeleted = false },
+                new Carrera { Id = 9, Nombre = "Biología", isDeleted = false },
+                new Carrera { Id = 10, Nombre = "Física", isDeleted = false }
+            );
+            #endregion
+            #region datos semilla de 10 ejemplares
+            modelBuilder.Entity<Ejemplar>().HasData(
+                new Ejemplar { Id = 1, LibroId = 1, Disponible = true, Estado = Service.Enums.EstadoEnum.Excelente, isDeleted = false },
+                new Ejemplar { Id = 2, LibroId = 2, Disponible = true, Estado = Service.Enums.EstadoEnum.MuyBueno, isDeleted = false },
+                new Ejemplar { Id = 3, LibroId = 3, Disponible = true, Estado = Service.Enums.EstadoEnum.Bueno, isDeleted = false },
+                new Ejemplar { Id = 4, LibroId = 4, Disponible = true, Estado = Service.Enums.EstadoEnum.Regular, isDeleted = false },
+                new Ejemplar { Id = 5, LibroId = 5, Disponible = true, Estado = Service.Enums.EstadoEnum.Malo, isDeleted = false },
+                new Ejemplar { Id = 6, LibroId = 6, Disponible = true, Estado = Service.Enums.EstadoEnum.Excelente, isDeleted = false },
+                new Ejemplar { Id = 7, LibroId = 7, Disponible = true, Estado = Service.Enums.EstadoEnum.MuyBueno, isDeleted = false },
+                new Ejemplar { Id = 8, LibroId = 8, Disponible = true, Estado = Service.Enums.EstadoEnum.Bueno, isDeleted = false },
+                new Ejemplar { Id = 9, LibroId = 9, Disponible = true, Estado = Service.Enums.EstadoEnum.Regular, isDeleted = false },
+                new Ejemplar { Id = 10, LibroId = 10, Disponible = true, Estado = Service.Enums.EstadoEnum.Malo, isDeleted = false }
+            );
+            #endregion
+            #region datos semilla de 10 prestamos
+            modelBuilder.Entity<Prestamo>().HasData(
+                new Prestamo { Id = 1, UsuarioId = 1, EjemplarId = 1, FechaPrestamo = new DateTime(2023, 2, 1), FechaDevolucion = new DateTime(2023, 2, 10), isDeleted = false },
+                new Prestamo { Id = 2, UsuarioId = 2, EjemplarId = 2, FechaPrestamo = new DateTime(2023, 2, 2), FechaDevolucion = new DateTime(2023, 2, 11), isDeleted = false },
+                new Prestamo { Id = 3, UsuarioId = 3, EjemplarId = 3, FechaPrestamo = new DateTime(2023, 2, 3), FechaDevolucion = new DateTime(2023, 2, 12), isDeleted = false },
+                new Prestamo { Id = 4, UsuarioId = 4, EjemplarId = 4, FechaPrestamo = new DateTime(2023, 2, 4), FechaDevolucion = new DateTime(2023, 2, 13), isDeleted = false },
+                new Prestamo { Id = 5, UsuarioId = 5, EjemplarId = 5, FechaPrestamo = new DateTime(2023, 2, 5), FechaDevolucion = new DateTime(2023, 2, 14), isDeleted = false },
+                new Prestamo { Id = 6, UsuarioId = 6, EjemplarId = 6, FechaPrestamo = new DateTime(2023, 2, 6), FechaDevolucion = new DateTime(2023, 2, 15), isDeleted = false },
+                new Prestamo { Id = 7, UsuarioId = 7, EjemplarId = 7, FechaPrestamo = new DateTime(2023, 2, 7), FechaDevolucion = new DateTime(2023, 2, 16), isDeleted = false },
+                new Prestamo { Id = 8, UsuarioId = 8, EjemplarId = 8, FechaPrestamo = new DateTime(2023, 2, 8), FechaDevolucion = new DateTime(2023, 2, 17), isDeleted = false },
+                new Prestamo { Id = 9, UsuarioId = 9, EjemplarId = 9, FechaPrestamo = new DateTime(2023, 2, 9), FechaDevolucion = new DateTime(2023, 2, 18), isDeleted = false },
+                new Prestamo { Id = 10, UsuarioId = 10, EjemplarId = 10, FechaPrestamo = new DateTime(2023, 2, 10), FechaDevolucion = new DateTime(2023, 2, 19), isDeleted = false }
+            );
+            #endregion
+            #region datos semilla de 10 libroautor
+            modelBuilder.Entity<LibroAutor>().HasData(
+                new LibroAutor { Id = 1, LibroId = 1, AutorId = 1, isDeleted = false },
+                new LibroAutor { Id = 2, LibroId = 2, AutorId = 2, isDeleted = false },
+                new LibroAutor { Id = 3, LibroId = 3, AutorId = 3, isDeleted = false },
+                new LibroAutor { Id = 4, LibroId = 4, AutorId = 4, isDeleted = false },
+                new LibroAutor { Id = 5, LibroId = 5, AutorId = 5, isDeleted = false },
+                new LibroAutor { Id = 6, LibroId = 6, AutorId = 6, isDeleted = false },
+                new LibroAutor { Id = 7, LibroId = 7, AutorId = 7, isDeleted = false },
+                new LibroAutor { Id = 8, LibroId = 8, AutorId = 8, isDeleted = false },
+                new LibroAutor { Id = 9, LibroId = 9, AutorId = 9, isDeleted = false },
+                new LibroAutor { Id = 10, LibroId = 10, AutorId = 10, isDeleted = false }
+            );
+            #endregion
+            #region datos semilla de 10 librogenero
+            modelBuilder.Entity<LibroGenero>().HasData(
+                new LibroGenero { Id = 1, LibroId = 1, GeneroId = 1, isDeleted = false },
+                new LibroGenero { Id = 2, LibroId = 2, GeneroId = 2, isDeleted = false },
+                new LibroGenero { Id = 3, LibroId = 3, GeneroId = 3, isDeleted = false },
+                new LibroGenero { Id = 4, LibroId = 4, GeneroId = 4, isDeleted = false },
+                new LibroGenero { Id = 5, LibroId = 5, GeneroId = 5, isDeleted = false },
+                new LibroGenero { Id = 6, LibroId = 6, GeneroId = 6, isDeleted = false },
+                new LibroGenero { Id = 7, LibroId = 7, GeneroId = 7, isDeleted = false },
+                new LibroGenero { Id = 8, LibroId = 8, GeneroId = 8, isDeleted = false },
+                new LibroGenero { Id = 9, LibroId = 9, GeneroId = 9, isDeleted = false },
+                new LibroGenero { Id = 10, LibroId = 10, GeneroId = 10, isDeleted = false }
+            );
+            #endregion
+            #region datos semilla de 10 usuariocarrera
+            modelBuilder.Entity<UsuarioCarrera>().HasData(
+                new UsuarioCarrera { Id = 1, UsuarioId = 1, CarreraId = 1, isDeleted = false },
+                new UsuarioCarrera { Id = 2, UsuarioId = 2, CarreraId = 2, isDeleted = false },
+                new UsuarioCarrera { Id = 3, UsuarioId = 3, CarreraId = 3, isDeleted = false },
+                new UsuarioCarrera { Id = 4, UsuarioId = 4, CarreraId = 4, isDeleted = false },
+                new UsuarioCarrera { Id = 5, UsuarioId = 5, CarreraId = 5, isDeleted = false },
+                new UsuarioCarrera { Id = 6, UsuarioId = 6, CarreraId = 6, isDeleted = false },
+                new UsuarioCarrera { Id = 7, UsuarioId = 7, CarreraId = 7, isDeleted = false },
+                new UsuarioCarrera { Id = 8, UsuarioId = 8, CarreraId = 8, isDeleted = false },
+                new UsuarioCarrera { Id = 9, UsuarioId = 9, CarreraId = 9, isDeleted = false },
+                new UsuarioCarrera { Id = 10, UsuarioId = 10, CarreraId = 10, isDeleted = false }
+            );
+            #endregion
+
+            //configuramos los query filters para que no traigan los registros marcados como eliminados
+            modelBuilder.Entity<Autor>().HasQueryFilter(a => !a.isDeleted);
+            modelBuilder.Entity<Genero>().HasQueryFilter(g => !g.isDeleted);
+            modelBuilder.Entity<Libro>().HasQueryFilter(l => !l.isDeleted);
+            modelBuilder.Entity<Ejemplar>().HasQueryFilter(e => !e.isDeleted);
+            modelBuilder.Entity<Usuario>().HasQueryFilter(u => !u.isDeleted);
+            modelBuilder.Entity<Carrera>().HasQueryFilter(c => !c.isDeleted);
+            modelBuilder.Entity<Editorial>().HasQueryFilter(e => !e.isDeleted);
+            modelBuilder.Entity<Prestamo>().HasQueryFilter(e => !e.isDeleted);
+            modelBuilder.Entity<UsuarioCarrera>().HasQueryFilter(e => !e.isDeleted);
+            modelBuilder.Entity<LibroGenero>().HasQueryFilter(e => !e.isDeleted);
+            modelBuilder.Entity<LibroAutor>().HasQueryFilter(e => !e.isDeleted);
+
+
+
+
+
+
+
+
+
+
+
+
+
+        }
+
+
+
     }
 }

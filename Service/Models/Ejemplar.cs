@@ -15,7 +15,7 @@ namespace Service.Models
         public Libro? Libro { get; set; }
         public bool Disponible { get; set; } = true;
         [Required]
-        public EstadoEjemplarEnum Estado { get; set; } = EstadoEjemplarEnum.Excelente;
+        public EstadoEnum Estado { get; set; } = EstadoEnum.Excelente;
         public bool isDeleted { get; set; } = false;
 
     }
